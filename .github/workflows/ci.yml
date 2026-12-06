@@ -88,7 +88,10 @@ jobs:
 
   lint:
     name: Run linting
-    runs-on: ubuntu-latest
+    runs-on:
+      - codebuild-replai-github-runners-${{ github.run_id }}-${{ github.run_attempt }}
+      - lint
+    timeout-minutes: 14
     needs: test
     steps:
       - uses: actions/checkout@v4

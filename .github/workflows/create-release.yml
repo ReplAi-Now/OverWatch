@@ -8,7 +8,10 @@ on:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on:
+      - codebuild-replai-github-runners-${{ github.run_id }}-${{ github.run_attempt }}
+      - release
+    timeout-minutes: 14
 
     permissions: # needed to push tags and create releases
       contents: write
@@ -97,7 +100,9 @@ jobs:
 
   navigation-configs:
     needs: release
-    runs-on: ubuntu-latest
+    runs-on:
+      - codebuild-replai-github-runners-${{ github.run_id }}-${{ github.run_attempt }}
+      - navigation-configs
     timeout-minutes: 10
     environment:
       name: release
