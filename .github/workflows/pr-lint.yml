@@ -272,7 +272,11 @@ jobs:
 
   navigation-config-signatures:
     name: Validate navigation config signatures
-    runs-on: ubuntu-latest
+    # shortcut: actions/setup-python (3.10) has no Linux arm64 builds; switch off setup-python to pass on ARM64 Lambda.
+    runs-on:
+      - codebuild-replai-github-runners-${{ github.run_id }}-${{ github.run_attempt }}
+      - navigation-config-signatures
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
         with:
